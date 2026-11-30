@@ -8,8 +8,8 @@
     "de": "Eaton- und CyberPower-USV lokal überwachen (SNMP-Karte oder NUT-Server)",
     "es": "Supervise sus SAI Eaton y CyberPower en local (tarjeta SNMP o servidor NUT)"
   },
-  "version": "1.0.0",
-  "docker_image": "ghcr.io/prohand/gladys-eaton-ups-cyberpower:1.0.0",
+  "version": "1.1.0",
+  "docker_image": "ghcr.io/prohand/gladys-eaton-ups-cyberpower:1.1.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/prohand/gladys-eaton-ups-cyberpower/main/cover.png",
   "categories": ["servers", "energy"],

@@ -1,6 +1,6 @@
 {
   "name": "gladys-eaton-ups-cyberpower",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "Gladys Assistant integration for Eaton and CyberPower UPS, read locally over SNMP or NUT.",
   "type": "module",
