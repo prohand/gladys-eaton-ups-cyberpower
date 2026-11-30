@@ -2,7 +2,7 @@
   "name": "gladys-eaton-ups-cyberpower",
   "version": "1.0.0",
   "private": true,
-  "description": "Official starter template to build an external integration for Gladys Assistant with the JavaScript SDK.",
+  "description": "Gladys Assistant integration for Eaton and CyberPower UPS, read locally over SNMP or NUT.",
   "type": "module",
   "main": "index.js",
   "scripts": {

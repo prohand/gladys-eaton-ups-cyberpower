@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="534" viewBox="0 0 800 534">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b2545"/>
+      <stop offset="1" stop-color="#005eb8"/>
+    </linearGradient>
+    <linearGradient id="tower" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b3440"/>
+      <stop offset="1" stop-color="#151b22"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="534" fill="url(#bg)"/>
+
+  <!-- Mains: a power line coming into the UPS -->
+  <g stroke="#7fb2e5" stroke-width="6" fill="none" stroke-linecap="round" opacity="0.55">
+    <path d="M 0 400 L 52 400 L 52 360 L 80 360"/>
+  </g>
+
+  <!-- UPS tower -->
+  <g transform="translate(80 96)">
+    <rect x="0" y="0" width="190" height="330" rx="22" fill="url(#tower)" stroke="#4a5866" stroke-width="4"/>
+    <!-- display -->
+    <rect x="28" y="34" width="134" height="64" rx="10" fill="#0f2a44" stroke="#3d8fe0" stroke-width="3"/>
+    <text x="95" y="77" font-family="DejaVu Sans, Arial, sans-serif" font-size="30" font-weight="700" fill="#7fe08a" text-anchor="middle">100%</text>
+    <!-- battery gauge -->
+    <rect x="48" y="128" width="94" height="150" rx="12" fill="none" stroke="#c9d6e3" stroke-width="5"/>
+    <rect x="76" y="114" width="38" height="16" rx="4" fill="#c9d6e3"/>
+    <rect x="60" y="234" width="70" height="32" rx="5" fill="#4cc35b"/>
+    <rect x="60" y="196" width="70" height="32" rx="5" fill="#4cc35b"/>
+    <rect x="60" y="158" width="70" height="32" rx="5" fill="#4cc35b"/>
+    <!-- lightning bolt -->
+    <path d="M 104 150 L 76 214 L 96 214 L 86 262 L 120 190 L 99 190 Z" fill="#ffd23f" stroke="#151b22" stroke-width="3" stroke-linejoin="round"/>
+    <!-- power button -->
+    <circle cx="95" cy="303" r="13" fill="none" stroke="#e5484d" stroke-width="4"/>
+    <line x1="95" y1="286" x2="95" y2="300" stroke="#e5484d" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- Output: protected devices -->
+  <g stroke="#7fb2e5" stroke-width="6" fill="none" stroke-linecap="round" opacity="0.55">
+    <path d="M 270 360 L 300 360 L 300 470 L 800 470"/>
+  </g>
+
+  <!-- Title -->
+  <g font-family="DejaVu Sans, Arial, sans-serif" fill="#ffffff">
+    <text x="330" y="196" font-size="54" font-weight="700">Eaton UPS</text>
+    <text x="330" y="262" font-size="54" font-weight="700">/ CyberPower</text>
+    <text x="333" y="312" font-size="23" fill="#cfe3f7">Onduleurs en local · SNMP &amp; NUT</text>
+    <text x="333" y="346" font-size="23" fill="#cfe3f7">Coupures, batterie, autonomie</text>
+  </g>
+
+  <!-- Gladys badge -->
+  <g transform="translate(333 392)">
+    <rect width="208" height="44" rx="22" fill="#ffffff" opacity="0.14"/>
+    <text x="104" y="29" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">Gladys Assistant</text>
+  </g>
+</svg>

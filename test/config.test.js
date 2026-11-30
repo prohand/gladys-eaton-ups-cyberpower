@@ -1,33 +1,47 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { normalizeConfig, DEFAULT_CONFIG } from '../src/config.js';
+import {
+  DEFAULT_CONFIG,
+  MAX_POLL_FREQUENCY,
+  MIN_POLL_FREQUENCY,
+  normalizeConfig,
+} from '../src/config.js';
 
 test('normalizeConfig returns the defaults when called with no argument', () => {
   assert.deepEqual(normalizeConfig(), DEFAULT_CONFIG);
 });
 
-test('normalizeConfig keeps user values over the defaults', () => {
-  const config = normalizeConfig({ latitude: 45.5, longitude: -73.6, unit: 'fahrenheit' });
-  assert.equal(config.latitude, 45.5);
-  assert.equal(config.longitude, -73.6);
-  assert.equal(config.unit, 'fahrenheit');
+test('normalizeConfig keeps user values over the defaults, trimmed', () => {
+  const config = normalizeConfig({
+    protocol: 'nut',
+    hosts: ' 192.168.1.5 ',
+    snmp_version: 'v2c',
+    snmp_community: ' monitor ',
+    nut_username: ' admin ',
+    nut_password: ' secret ',
+  });
+  assert.equal(config.protocol, 'nut');
+  assert.equal(config.hosts, '192.168.1.5');
+  assert.equal(config.snmp_version, 'v2c');
+  assert.equal(config.snmp_community, 'monitor');
+  assert.equal(config.nut_username, 'admin');
+  assert.equal(config.nut_password, ' secret ', 'a password is kept as typed');
 });
 
-test('normalizeConfig coerces numeric strings coming from a form', () => {
-  const config = normalizeConfig({ latitude: '48.8', longitude: '2.3', poll_frequency: '600' });
-  assert.equal(config.latitude, 48.8);
-  assert.equal(config.longitude, 2.3);
-  assert.equal(config.poll_frequency, 600);
-  assert.equal(typeof config.poll_frequency, 'number');
+test('normalizeConfig refuses unknown choices and an empty community', () => {
+  const config = normalizeConfig({ protocol: 'ftp', snmp_version: 'v3', snmp_community: '  ' });
+  assert.equal(config.protocol, DEFAULT_CONFIG.protocol);
+  assert.equal(config.snmp_version, DEFAULT_CONFIG.snmp_version);
+  assert.equal(config.snmp_community, 'public');
 });
 
-test('normalizeConfig falls back to the default for a missing numeric field', () => {
-  const config = normalizeConfig({ unit: 'celsius' });
-  assert.equal(config.poll_frequency, DEFAULT_CONFIG.poll_frequency);
+test('normalizeConfig coerces and bounds the refresh interval', () => {
+  assert.equal(normalizeConfig({ poll_frequency: '45' }).poll_frequency, 45);
+  assert.equal(normalizeConfig({ poll_frequency: 1 }).poll_frequency, MIN_POLL_FREQUENCY);
+  assert.equal(normalizeConfig({ poll_frequency: 99999 }).poll_frequency, MAX_POLL_FREQUENCY);
+  assert.equal(normalizeConfig({ poll_frequency: 'abc' }).poll_frequency, 30);
 });
 
-test('GLADYS_PREFER_LOCAL defaults to true and only an explicit false disables it', () => {
-  assert.equal(normalizeConfig().GLADYS_PREFER_LOCAL, true);
-  assert.equal(normalizeConfig({ GLADYS_PREFER_LOCAL: true }).GLADYS_PREFER_LOCAL, true);
-  assert.equal(normalizeConfig({ GLADYS_PREFER_LOCAL: false }).GLADYS_PREFER_LOCAL, false);
+test('normalizeConfig drops the keys it does not know', () => {
+  assert.equal(normalizeConfig({ latitude: 48.8 }).latitude, undefined);
 });
