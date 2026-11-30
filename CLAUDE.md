@@ -16,8 +16,8 @@ its only runtime dependency. It started from the official JavaScript template.
 ```bash
 npm install
 npm test                                  # node --test, the built-in runner
-node --test test/devices.test.js          # one file
-node --test --test-name-pattern "plug"    # tests whose name matches
+node --test test/monitor.test.js          # one file
+node --test --test-name-pattern "NUT"     # tests whose name matches
 npm run lint                              # ESLint
 npm run format:check                      # Prettier, as the CI runs it
 npm run format                            # Prettier, fix in place
@@ -31,16 +31,26 @@ pushing.
 ## Architecture
 
 ```
-index.js                          SDK wiring only: handlers registered before connect()
-src/devices/index.js              registry of the device blueprints + dispatch helpers
-src/devices/<type>.js             one device type per file (buildDevice, onPoll, onSetValue...)
+index.js                          entry point: SDK client + registerHandlers() + connect()
+src/app.js                        SDK wiring only: every handler, registered before connect()
+src/monitor.js                    UPS monitor: own poll timer, states, scene triggers, transports
+src/ups/targets.js                parses the `hosts` config into SNMP / NUT targets
+src/ups/reader.js                 reads a target, runs the UPS commands (injectable clients)
+src/ups/snmpMibs.js               OIDs per MIB (IETF RFC 1628, Eaton XUPS, CyberPower CPS)
+src/ups/reading.js                the normalized reading of a UPS, NUT status vocabulary
+src/protocols/ber.js, snmp.js     SNMP v1/v2c client (own BER codec, no dependency)
+src/protocols/nut.js              NUT (upsd) client
+src/devices/ups.js                the UPS device: features, external ids, states
+src/devices/index.js              device registry
+src/actions.js                    manifest `actions` + commands shared by scenes and widget
 src/scenes.js                     scene action handlers (manifest `scene_actions`)
 src/widgets.js                    dashboard widget handlers (manifest `widgets`)
+src/i18n.js                       texts shown by the code, in en / fr / de / es
 src/config.js                     DEFAULT_CONFIG (mirrors the manifest defaults) + normalization
-src/weather.js                    example driver (Open-Meteo)
 gladys-assistant-integration.json manifest: name, config_schema, actions, image...
-docs/en.md, docs/fr.md            user documentation, re-hosted by Gladys (mandatory)
-test/                             node --test, against the SDK's fake Gladys (integration-sdk/testing)
+docs/en.md, fr.md, de.md, es.md   user documentation, re-hosted by Gladys (mandatory)
+test/                             node --test, against the SDK's fake Gladys (integration-sdk/testing),
+                                  an in-memory SNMP agent and NUT server (test/fakes.js)
 .github/scripts/release.mjs       release helpers (manifest bump, changelog), tested in test/
 ```
 

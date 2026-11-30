@@ -24,8 +24,12 @@ once users can update.
 
 ## Scope
 
-In scope: the code of this repository and the Docker image it publishes.
+In scope: the code of this repository and the Docker image it publishes, including
+how it handles the SNMP communities and the NUT credentials of your configuration
+(never logged, only sent to the UPS cards and NUT servers you configured).
 
 Out of scope: Gladys Assistant itself (report to
 [GladysAssistant/Gladys](https://github.com/GladysAssistant/Gladys/security)) and
-the third-party services and APIs this integration talks to.
+the devices this integration talks to: the firmware of the UPS network cards
+(report to Eaton or CyberPower) and Network UPS Tools (report to
+[networkupstools/nut](https://github.com/networkupstools/nut/security)).

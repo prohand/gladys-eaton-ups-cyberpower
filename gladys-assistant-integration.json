@@ -3,177 +3,667 @@
   "type": "device",
   "name": "Eaton UPS / CyberPower",
   "description": {
-    "en": "Onduleurs Eaton (IPM) et CyberPower PowerPanel",
-    "fr": "Intégration Eaton UPS / CyberPower pour Gladys Assistant.",
-    "de": "Eaton UPS / CyberPower-Integration für Gladys Assistant.",
-    "es": "Integración de Eaton UPS / CyberPower para Gladys Assistant."
+    "en": "Monitor Eaton and CyberPower UPS on your network (SNMP card or NUT server)",
+    "fr": "Surveillez vos onduleurs Eaton et CyberPower en local (carte SNMP ou serveur NUT)",
+    "de": "Eaton- und CyberPower-USV lokal überwachen (SNMP-Karte oder NUT-Server)",
+    "es": "Supervise sus SAI Eaton y CyberPower en local (tarjeta SNMP o servidor NUT)"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/prohand/gladys-eaton-ups-cyberpower:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/prohand/gladys-eaton-ups-cyberpower/main/cover.png",
   "categories": ["servers", "energy"],
-  "transports": ["local", "cloud"],
+  "transports": ["local"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "The integration reads your UPS on the local network. A UPS with a network card (Eaton Network-M2/M3, Gigabit or ConnectUPS; CyberPower RMCARD) is read in SNMP: enable SNMP v1 or v2c on the card. A UPS plugged in USB (Eaton Ellipse, 5E, 5S; CyberPower CP, VP, BR...) is read through a NUT server (Network UPS Tools: Raspberry Pi, Synology or QNAP NAS...).",
+        "fr": "L'intégration lit vos onduleurs sur le réseau local. Un onduleur équipé d'une carte réseau (Eaton Network-M2/M3, Gigabit ou ConnectUPS ; CyberPower RMCARD) est lu en SNMP : activez SNMP v1 ou v2c sur la carte. Un onduleur branché en USB (Eaton Ellipse, 5E, 5S ; CyberPower CP, VP, BR...) est lu via un serveur NUT (Network UPS Tools : Raspberry Pi, NAS Synology ou QNAP...).",
+        "de": "Die Integration liest Ihre USV im lokalen Netzwerk. Eine USV mit Netzwerkkarte (Eaton Network-M2/M3, Gigabit oder ConnectUPS; CyberPower RMCARD) wird per SNMP gelesen: Aktivieren Sie SNMP v1 oder v2c auf der Karte. Eine per USB angeschlossene USV (Eaton Ellipse, 5E, 5S; CyberPower CP, VP, BR...) wird über einen NUT-Server gelesen (Network UPS Tools: Raspberry Pi, Synology- oder QNAP-NAS...).",
+        "es": "La integración lee sus SAI en la red local. Un SAI con tarjeta de red (Eaton Network-M2/M3, Gigabit o ConnectUPS; CyberPower RMCARD) se lee por SNMP: active SNMP v1 o v2c en la tarjeta. Un SAI conectado por USB (Eaton Ellipse, 5E, 5S; CyberPower CP, VP, BR...) se lee a través de un servidor NUT (Network UPS Tools: Raspberry Pi, NAS Synology o QNAP...)."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://networkupstools.org/docs/user-manual.chunked/index.html",
+          "label": {
+            "en": "NUT user manual",
+            "fr": "Manuel de NUT",
+            "de": "NUT-Handbuch",
+            "es": "Manual de NUT"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
-      },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
-    },
-    {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
-      },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
+      "key": "protocol",
       "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
+      "label": {
+        "en": "Protocol",
+        "fr": "Protocole",
+        "de": "Protokoll",
+        "es": "Protocolo"
+      },
+      "description": {
+        "en": "SNMP for a network card, NUT for a UPS plugged in USB to a NUT server.",
+        "fr": "SNMP pour une carte réseau, NUT pour un onduleur branché en USB à un serveur NUT.",
+        "de": "SNMP für eine Netzwerkkarte, NUT für eine per USB an einen NUT-Server angeschlossene USV.",
+        "es": "SNMP para una tarjeta de red, NUT para un SAI conectado por USB a un servidor NUT."
+      },
+      "required": true,
+      "default": "snmp",
       "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
+        {
+          "value": "snmp",
+          "label": {
+            "en": "SNMP (network card)",
+            "fr": "SNMP (carte réseau)",
+            "de": "SNMP (Netzwerkkarte)",
+            "es": "SNMP (tarjeta de red)"
+          }
+        },
+        {
+          "value": "nut",
+          "label": {
+            "en": "NUT (Network UPS Tools server)",
+            "fr": "NUT (serveur Network UPS Tools)",
+            "de": "NUT (Network-UPS-Tools-Server)",
+            "es": "NUT (servidor Network UPS Tools)"
+          }
+        }
       ]
+    },
+    {
+      "key": "hosts",
+      "type": "string",
+      "label": {
+        "en": "Addresses",
+        "fr": "Adresses",
+        "de": "Adressen",
+        "es": "Direcciones"
+      },
+      "description": {
+        "en": "IP address or name of each network card (SNMP) or NUT server, separated by commas. Optional port after a colon (192.168.1.20:161). For NUT, name one UPS of the server with ups@host, or give the host alone to read all of them. Use fixed addresses: a UPS that reports no serial number is identified by its address.",
+        "fr": "Adresse IP ou nom de chaque carte réseau (SNMP) ou serveur NUT, séparés par des virgules. Port facultatif après deux-points (192.168.1.20:161). En NUT, désignez un onduleur du serveur avec onduleur@hôte, ou donnez l'hôte seul pour tous les lire. Utilisez des adresses fixes : un onduleur sans numéro de série est identifié par son adresse.",
+        "de": "IP-Adresse oder Name jeder Netzwerkkarte (SNMP) oder jedes NUT-Servers, durch Kommas getrennt. Optionaler Port nach einem Doppelpunkt (192.168.1.20:161). Bei NUT eine USV des Servers mit usv@host angeben oder nur den Host, um alle zu lesen. Verwenden Sie feste Adressen: Eine USV ohne Seriennummer wird über ihre Adresse identifiziert.",
+        "es": "Dirección IP o nombre de cada tarjeta de red (SNMP) o servidor NUT, separados por comas. Puerto opcional tras dos puntos (192.168.1.20:161). En NUT, indique un SAI del servidor con sai@host, o solo el host para leerlos todos. Use direcciones fijas: un SAI sin número de serie se identifica por su dirección."
+      },
+      "placeholder": {
+        "en": "e.g. 192.168.1.20, 192.168.1.21",
+        "fr": "ex. 192.168.1.20, 192.168.1.21",
+        "de": "z. B. 192.168.1.20, 192.168.1.21",
+        "es": "p. ej. 192.168.1.20, 192.168.1.21"
+      },
+      "required": true
+    },
+    {
+      "key": "snmp_section",
+      "type": "section",
+      "label": {
+        "en": "SNMP",
+        "fr": "SNMP",
+        "de": "SNMP",
+        "es": "SNMP"
+      },
+      "description": {
+        "en": "Only for the SNMP protocol. SNMPv3 is not supported: enable v1 or v2c on the card. The write community is only needed for the battery test and the alarm muting.",
+        "fr": "Uniquement pour le protocole SNMP. SNMPv3 n'est pas pris en charge : activez v1 ou v2c sur la carte. La communauté d'écriture ne sert qu'au test de la batterie et à la coupure de l'alarme.",
+        "de": "Nur für das SNMP-Protokoll. SNMPv3 wird nicht unterstützt: Aktivieren Sie v1 oder v2c auf der Karte. Die Schreib-Community wird nur für den Batterietest und das Stummschalten des Alarms benötigt.",
+        "es": "Solo para el protocolo SNMP. SNMPv3 no es compatible: active v1 o v2c en la tarjeta. La comunidad de escritura solo se necesita para la prueba de batería y para silenciar la alarma."
+      }
+    },
+    {
+      "key": "snmp_version",
+      "type": "select",
+      "label": {
+        "en": "SNMP version",
+        "fr": "Version SNMP",
+        "de": "SNMP-Version",
+        "es": "Versión SNMP"
+      },
+      "required": false,
+      "default": "v1",
+      "options": [
+        {
+          "value": "v1",
+          "label": {
+            "en": "v1",
+            "fr": "v1",
+            "de": "v1",
+            "es": "v1"
+          }
+        },
+        {
+          "value": "v2c",
+          "label": {
+            "en": "v2c",
+            "fr": "v2c",
+            "de": "v2c",
+            "es": "v2c"
+          }
+        }
+      ]
+    },
+    {
+      "key": "snmp_community",
+      "type": "string",
+      "label": {
+        "en": "Read community",
+        "fr": "Communauté de lecture",
+        "de": "Lese-Community",
+        "es": "Comunidad de lectura"
+      },
+      "required": false,
+      "default": "public"
+    },
+    {
+      "key": "snmp_write_community",
+      "type": "secret",
+      "label": {
+        "en": "Write community (optional)",
+        "fr": "Communauté d'écriture (facultatif)",
+        "de": "Schreib-Community (optional)",
+        "es": "Comunidad de escritura (opcional)"
+      },
+      "required": false
+    },
+    {
+      "key": "nut_section",
+      "type": "section",
+      "label": {
+        "en": "NUT",
+        "fr": "NUT",
+        "de": "NUT",
+        "es": "NUT"
+      },
+      "description": {
+        "en": "Only for the NUT protocol. Reading needs no account. The battery test and the alarm muting need a upsd.users account allowed to run instant commands (instcmds).",
+        "fr": "Uniquement pour le protocole NUT. La lecture ne demande aucun compte. Le test de la batterie et la coupure de l'alarme demandent un compte de upsd.users autorisé à lancer des commandes (instcmds).",
+        "de": "Nur für das NUT-Protokoll. Zum Lesen ist kein Konto nötig. Batterietest und Alarm-Stummschaltung benötigen ein Konto in upsd.users mit Berechtigung für Sofortbefehle (instcmds).",
+        "es": "Solo para el protocolo NUT. La lectura no necesita cuenta. La prueba de batería y silenciar la alarma necesitan una cuenta de upsd.users autorizada a lanzar comandos (instcmds)."
+      }
+    },
+    {
+      "key": "nut_username",
+      "type": "string",
+      "label": {
+        "en": "NUT username (optional)",
+        "fr": "Utilisateur NUT (facultatif)",
+        "de": "NUT-Benutzer (optional)",
+        "es": "Usuario NUT (opcional)"
+      },
+      "required": false
+    },
+    {
+      "key": "nut_password",
+      "type": "secret",
+      "label": {
+        "en": "NUT password (optional)",
+        "fr": "Mot de passe NUT (facultatif)",
+        "de": "NUT-Passwort (optional)",
+        "es": "Contraseña NUT (opcional)"
+      },
+      "required": false
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the UPS are read, in seconds (10 to 3600). A short interval catches a power cut sooner.",
+        "fr": "Fréquence de lecture des onduleurs, en secondes (10 à 3600). Un intervalle court détecte plus vite une coupure.",
+        "de": "Wie oft die USV gelesen werden, in Sekunden (10 bis 3600). Ein kurzes Intervall erkennt einen Stromausfall schneller.",
+        "es": "Frecuencia de lectura de los SAI, en segundos (10 a 3600). Un intervalo corto detecta antes un corte de luz."
       },
       "required": false,
-      "default": 300,
-      "min": 60,
+      "default": 30,
+      "min": 10,
       "max": 3600
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "power_outage",
+      "label": {
+        "en": "Power outage (UPS on battery)",
+        "fr": "Coupure de courant (onduleur sur batterie)",
+        "de": "Stromausfall (USV im Batteriebetrieb)",
+        "es": "Corte de luz (SAI en batería)"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "The UPS switched from mains to battery.",
+        "fr": "L'onduleur est passé du secteur à la batterie.",
+        "de": "Die USV hat vom Netz auf Batterie umgeschaltet.",
+        "es": "El SAI ha pasado de la red a la batería."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "label": {
+            "en": "UPS",
+            "fr": "Onduleur",
+            "de": "USV",
+            "es": "SAI"
+          }
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "ups_name",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "UPS name",
+            "fr": "Nom de l'onduleur",
+            "de": "USV-Name",
+            "es": "Nombre del SAI"
+          }
+        },
+        {
+          "key": "battery_charge",
+          "type": "number",
+          "label": {
+            "en": "Battery charge (%)",
+            "fr": "Charge de la batterie (%)",
+            "de": "Batterieladung (%)",
+            "es": "Carga de la batería (%)"
+          }
+        },
+        {
+          "key": "runtime_minutes",
+          "type": "number",
+          "label": {
+            "en": "Runtime left (min)",
+            "fr": "Autonomie restante (min)",
+            "de": "Restlaufzeit (min)",
+            "es": "Autonomía restante (min)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "power_restored",
+      "label": {
+        "en": "Power restored",
+        "fr": "Retour du courant",
+        "de": "Strom wieder da",
+        "es": "Vuelta de la corriente"
+      },
+      "description": {
+        "en": "The UPS is back on mains after running on battery.",
+        "fr": "L'onduleur est revenu sur secteur après avoir fonctionné sur batterie.",
+        "de": "Die USV ist nach Batteriebetrieb wieder am Netz.",
+        "es": "El SAI ha vuelto a la red tras funcionar con batería."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "UPS",
+            "fr": "Onduleur",
+            "de": "USV",
+            "es": "SAI"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "ups_name",
+          "type": "string",
+          "label": {
+            "en": "UPS name",
+            "fr": "Nom de l'onduleur",
+            "de": "USV-Name",
+            "es": "Nombre del SAI"
+          }
+        },
+        {
+          "key": "outage_seconds",
+          "type": "number",
+          "label": {
+            "en": "Outage duration (s)",
+            "fr": "Durée de la coupure (s)",
+            "de": "Dauer des Ausfalls (s)",
+            "es": "Duración del corte (s)"
+          }
+        },
+        {
+          "key": "battery_charge",
+          "type": "number",
+          "label": {
+            "en": "Battery charge (%)",
+            "fr": "Charge de la batterie (%)",
+            "de": "Batterieladung (%)",
+            "es": "Carga de la batería (%)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "battery_low",
+      "label": {
+        "en": "UPS battery low",
+        "fr": "Batterie de l'onduleur faible",
+        "de": "USV-Batterie schwach",
+        "es": "Batería del SAI baja"
+      },
+      "description": {
+        "en": "The UPS reports a low battery: it will soon shut down.",
+        "fr": "L'onduleur signale une batterie faible : il va bientôt s'arrêter.",
+        "de": "Die USV meldet eine schwache Batterie: Sie schaltet sich bald ab.",
+        "es": "El SAI indica batería baja: se apagará pronto."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "UPS",
+            "fr": "Onduleur",
+            "de": "USV",
+            "es": "SAI"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "ups_name",
+          "type": "string",
+          "label": {
+            "en": "UPS name",
+            "fr": "Nom de l'onduleur",
+            "de": "USV-Name",
+            "es": "Nombre del SAI"
+          }
+        },
+        {
+          "key": "battery_charge",
+          "type": "number",
+          "label": {
+            "en": "Battery charge (%)",
+            "fr": "Charge de la batterie (%)",
+            "de": "Batterieladung (%)",
+            "es": "Carga de la batería (%)"
+          }
+        },
+        {
+          "key": "runtime_minutes",
+          "type": "number",
+          "label": {
+            "en": "Runtime left (min)",
+            "fr": "Autonomie restante (min)",
+            "de": "Restlaufzeit (min)",
+            "es": "Autonomía restante (min)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "ups_offline",
+      "label": {
+        "en": "UPS unreachable",
+        "fr": "Onduleur injoignable",
+        "de": "USV nicht erreichbar",
+        "es": "SAI inaccesible"
+      },
+      "description": {
+        "en": "The UPS network card or NUT server stopped answering.",
+        "fr": "La carte réseau ou le serveur NUT de l'onduleur ne répond plus.",
+        "de": "Die Netzwerkkarte oder der NUT-Server der USV antwortet nicht mehr.",
+        "es": "La tarjeta de red o el servidor NUT del SAI ya no responde."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "UPS",
+            "fr": "Onduleur",
+            "de": "USV",
+            "es": "SAI"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "ups_name",
+          "type": "string",
+          "label": {
+            "en": "UPS name",
+            "fr": "Nom de l'onduleur",
+            "de": "USV-Name",
+            "es": "Nombre del SAI"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh_ups",
+      "label": {
+        "en": "Read the UPS",
+        "fr": "Lire l'onduleur",
+        "de": "USV lesen",
+        "es": "Leer el SAI"
       },
-      "timeout_seconds": 15,
+      "description": {
+        "en": "Read the UPS now and give its state to the next actions.",
+        "fr": "Lit l'onduleur maintenant et donne son état aux actions suivantes.",
+        "de": "Liest die USV sofort und gibt ihren Zustand an die nächsten Aktionen weiter.",
+        "es": "Lee el SAI ahora y pasa su estado a las siguientes acciones."
+      },
+      "timeout_seconds": 30,
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
+          "label": {
+            "en": "UPS",
+            "fr": "Onduleur",
+            "de": "USV",
+            "es": "SAI"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "key": "reachable",
+          "type": "boolean",
+          "label": {
+            "en": "UPS reachable",
+            "fr": "Onduleur joignable",
+            "de": "USV erreichbar",
+            "es": "SAI accesible"
+          }
+        },
+        {
+          "key": "on_battery",
+          "type": "boolean",
+          "label": {
+            "en": "On battery",
+            "fr": "Sur batterie",
+            "de": "Im Batteriebetrieb",
+            "es": "En batería"
+          }
+        },
+        {
+          "key": "battery_charge",
+          "type": "number",
+          "label": {
+            "en": "Battery charge (%)",
+            "fr": "Charge de la batterie (%)",
+            "de": "Batterieladung (%)",
+            "es": "Carga de la batería (%)"
+          }
+        },
+        {
+          "key": "runtime_minutes",
+          "type": "number",
+          "label": {
+            "en": "Runtime left (min)",
+            "fr": "Autonomie restante (min)",
+            "de": "Restlaufzeit (min)",
+            "es": "Autonomía restante (min)"
+          }
+        },
+        {
+          "key": "status",
+          "type": "string",
+          "label": {
+            "en": "Status",
+            "fr": "État",
+            "de": "Status",
+            "es": "Estado"
+          }
+        }
+      ]
+    },
+    {
+      "key": "battery_test",
+      "label": {
+        "en": "Start a UPS battery test",
+        "fr": "Lancer un test de la batterie",
+        "de": "USV-Batterietest starten",
+        "es": "Iniciar una prueba de batería"
+      },
+      "description": {
+        "en": "Start a quick battery self-test (needs the write community or NUT account).",
+        "fr": "Lance un test rapide de la batterie (demande la communauté d'écriture ou un compte NUT).",
+        "de": "Startet einen kurzen Batterieselbsttest (benötigt Schreib-Community oder NUT-Konto).",
+        "es": "Inicia una autoprueba rápida de batería (necesita la comunidad de escritura o una cuenta NUT)."
+      },
+      "timeout_seconds": 20,
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "UPS",
+            "fr": "Onduleur",
+            "de": "USV",
+            "es": "SAI"
+          },
           "required": true
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "started",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Test started",
+            "fr": "Test lancé",
+            "de": "Test gestartet",
+            "es": "Prueba iniciada"
+          }
+        }
+      ]
+    },
+    {
+      "key": "mute_alarm",
+      "label": {
+        "en": "Mute the UPS alarm",
+        "fr": "Couper l'alarme de l'onduleur",
+        "de": "USV-Alarm stummschalten",
+        "es": "Silenciar la alarma del SAI"
+      },
+      "description": {
+        "en": "Silence the beeper during the ongoing event (needs the write community or NUT account).",
+        "fr": "Coupe le bip pendant l'événement en cours (demande la communauté d'écriture ou un compte NUT).",
+        "de": "Schaltet den Piepser während des laufenden Ereignisses stumm (benötigt Schreib-Community oder NUT-Konto).",
+        "es": "Silencia el pitido durante el evento en curso (necesita la comunidad de escritura o una cuenta NUT)."
+      },
+      "timeout_seconds": 20,
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "UPS",
+            "fr": "Onduleur",
+            "de": "USV",
+            "es": "SAI"
+          },
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "muted",
+          "type": "boolean",
+          "label": {
+            "en": "Alarm muted",
+            "fr": "Alarme coupée",
+            "de": "Alarm stumm",
+            "es": "Alarma silenciada"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "ups_status",
+      "label": {
+        "en": "UPS status",
+        "fr": "État de l'onduleur",
+        "de": "USV-Status",
+        "es": "Estado del SAI"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Power source, battery charge, runtime and load of a UPS, with its commands.",
+        "fr": "Alimentation, charge de la batterie, autonomie et charge d'un onduleur, avec ses commandes.",
+        "de": "Stromquelle, Batterieladung, Laufzeit und Last einer USV, mit ihren Befehlen.",
+        "es": "Alimentación, carga de batería, autonomía y carga de un SAI, con sus comandos."
+      },
+      "icon": "battery-charging",
+      "settings": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "UPS",
+            "fr": "Onduleur",
+            "de": "USV",
+            "es": "SAI"
+          }
+        }
+      ],
+      "action_timeout_seconds": 20
     }
   ]
 }

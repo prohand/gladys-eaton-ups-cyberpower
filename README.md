@@ -1,12 +1,12 @@
 # Eaton UPS / CyberPower
 
-Onduleurs Eaton (IPM) et CyberPower PowerPanel
+Monitor Eaton and CyberPower UPS from [Gladys Assistant](https://gladysassistant.com), on the local network: over SNMP for network cards (Eaton Network-M2/M3, Gigabit, ConnectUPS; CyberPower RMCARD; any RFC 1628 card), or through a NUT server for UPS plugged in USB. Power cuts, low battery and unreachable UPS fire scene triggers; a dashboard widget shows the essentials.
 
-_Intégration Eaton UPS / CyberPower pour Gladys Assistant._
+_Surveillez vos onduleurs Eaton et CyberPower depuis Gladys, en local (SNMP ou NUT)._
 
 An external integration for [Gladys Assistant](https://gladysassistant.com), built with the official SDK [`@gladysassistant/integration-sdk`](https://github.com/GladysAssistant/integration-sdk-js) (`^0.16.1`), from the [official JavaScript template](https://github.com/GladysAssistant/integration-template-js).
 
-> Status: in development. Follow the progress in the [issues](https://github.com/prohand/gladys-eaton-ups-cyberpower/issues).
+> Status: first version. Follow the progress in the [issues](https://github.com/prohand/gladys-eaton-ups-cyberpower/issues).
 
 ## Install
 
